@@ -35,8 +35,21 @@ dl{margin:0}dt{font-weight:700;font-size:1.35rem}dd{margin:0 0 1.4rem}
 .ask{background:var(--ink);color:#fff;padding-block:clamp(56px,8vw,88px)}
 .ask .donate:hover{background:var(--pink);color:var(--ink)}
 .ask .donate:focus-visible{outline-color:#fff}
-footer{padding-block:36px;font-size:1.0625rem}footer p{max-width:60rem;margin:0 0 .5rem}
-@media(max-width:760px){.cols,.work,.give{grid-template-columns:minmax(0,1fr);gap:0}.pitch{padding-block:36px 28px}.donate{display:block}.give dl{margin-top:40px}.cat{max-width:440px;margin-inline:auto}}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.contact{padding-block:clamp(56px,8vw,96px);display:grid;grid-template-columns:1fr 1fr;gap:24px 64px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:20px}
+textarea{resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+button{font:inherit;font-weight:700;font-size:1.25rem;color:#fff;background:var(--ink);border:0;border-radius:12px;padding:16px 36px;cursor:pointer}
+button:hover{background:var(--red)}
+.trap{display:none}
+#sent{display:none;background:var(--pink);font-weight:700;padding:16px 20px;border-radius:10px}
+#sent:target{display:block}
+footer a{color:inherit}
+footer{border-top:2px solid var(--ink);padding-block:36px;font-size:1.0625rem}footer p{max-width:60rem;margin:0 0 .5rem}
+@media(max-width:760px){.cols,.work,.give,.contact{grid-template-columns:minmax(0,1fr);gap:0}.pitch{padding-block:36px 28px}.donate{display:block}.give dl{margin-top:40px}.cat{max-width:440px;margin-inline:auto}}
 </style>
 </head>
 <body>
@@ -81,6 +94,11 @@ footer{padding-block:36px;font-size:1.0625rem}footer p{max-width:60rem;margin:0 
       <dt>Care for the rest</dt><dd>We look for placement for cats that need it, but there isn’t always a spot. When there isn’t, our volunteers keep caring for them.</dd>
     </dl>
   </section>
+  <div class="photos">
+    <img src="tortie.jpg" width="900" height="900" loading="lazy" alt="A tortoiseshell cat with wide green eyes sitting on a cushion">
+    <img src="kitten.jpg" width="900" height="900" loading="lazy" alt="A fluffy black-and-white kitten looking at the camera">
+    <img src="tabby.jpg" width="900" height="900" loading="lazy" alt="A young brown tabby kitten">
+  </div>
   <section class="ask"><div class="wrap give">
     <div>
     <h2>Help the next cat</h2>
@@ -94,10 +112,33 @@ footer{padding-block:36px;font-size:1.0625rem}footer p{max-width:60rem;margin:0 
       <dt>Ongoing care</dt><dd>Cats waiting for placement depend on us every day.</dd>
     </dl>
   </div></section>
+  <section class="wrap contact" id="contact">
+    <div>
+      <h2>Contact us</h2>
+      <p>Tell us about a stray or feral cat, ask a question or let us know you’d like to volunteer.</p>
+      <p>If you’re writing about a cat, include the town and how many cats you’ve seen.</p>
+    </div>
+    <form action="https://formsubmit.co/cat.crusaders.pa@gmail.com" method="POST">
+      <p id="sent" role="status">Thanks. Your message was sent.</p>
+      <input type="hidden" name="_subject" value="New message from catcrusaderspa.org">
+      <input type="hidden" name="_next" value="https://catcrusaderspa.org/#sent">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="phone">Phone (optional)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required></textarea>
+      <button type="submit">Send message</button>
+    </form>
+  </section>
 </main>
 <footer class="wrap">
   <p>Cat Crusaders is a 501(c)(3) nonprofit. EIN 93-2818475. Donations are tax-deductible to the extent allowed by law.</p>
-  <p>To volunteer or tell us about a stray or feral cat, reach us through our Facebook group.</p>
+  <p><a href="#contact">Contact us</a></p>
 </footer>
 </body>
 </html>
